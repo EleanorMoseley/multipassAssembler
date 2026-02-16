@@ -1,4 +1,3 @@
-from venv import logging
 from bitstring import Bits, BitArray
 import argparse
 import re

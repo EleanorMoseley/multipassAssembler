@@ -1,0 +1,70 @@
+# E20 Assembler Binary Output Test
+# Each instruction's expected binary output is shown in comments
+
+# Instruction 0: add $1, $2, $3
+# Expected: 000 010 011 001 0000 = 0000 0100 1100 1000 = 0x04C8 (big-endian) or 0xC804 (little-endian)
+add $1, $2, $3
+
+# Instruction 1: sub $4, $5, $6
+# Expected: 000 101 110 100 0001 = 0001 0111 0100 0001 = 0x1741
+sub $4, $5, $6
+
+# Instruction 2: or $7, $0, $1
+# Expected: 000 000 001 111 0010 = 0000 0000 1111 0010 = 0x00F2
+or $7, $0, $1
+
+# Instruction 3: and $2, $3, $4
+# Expected: 000 011 100 010 0011 = 0000 1110 0010 0011 = 0x0E23
+and $2, $3, $4
+
+# Instruction 4: slt $5, $6, $7
+# Expected: 000 110 111 101 0100 = 0001 1011 1101 0100 = 0x1BD4
+slt $5, $6, $7
+
+# Instruction 5: addi $1, $2, 5
+# Expected: 001 001 010 0000101 = 0010 0101 0000 0101 = 0x2505
+addi $1, $2, 5
+
+# Instruction 6: addi $3, $4, -1
+# Expected: 001 011 100 1111111 = 0010 1110 0111 1111 = 0x2E7F
+addi $3, $4, -1
+
+# Instruction 7: lw $1, 10($2)
+# Expected: 100 010 001 0001010 = 1000 1000 1000 1010 = 0x888A
+lw $1, 10($2)
+
+# Instruction 8: sw $3, -5($4)
+# Expected: 101 100 011 1111011 = 1011 0001 1111 1011 = 0xB1FB
+sw $3, -5($4)
+
+# Instruction 9: jeq $5, $6, 3
+# Expected: 110 101 110 0000011 = 1101 0111 0000 0011 = 0xD703
+jeq $5, $6, 3
+
+# Instruction 10: j 100
+# Expected: 010 0000001100100 = 0100 0000 0110 0100 = 0x4064
+j 100
+
+# Instruction 11: jal 200
+# Expected: 011 0000011001000 = 0110 0000 1100 1000 = 0x60C8
+jal 200
+
+# Instruction 12: jr $7
+# Expected: 000 111 000000 1000 = 0001 1100 0000 1000 = 0x1C08
+jr $7
+
+# Instruction 13: slti $1, $2, 15
+# Expected: 111 001 010 0001111 = 1110 0101 0000 1111 = 0xE50F
+slti $1, $2, 15
+
+# Instruction 14: nop
+# Expected: 0000000000000000 = 0x0000
+nop
+
+# Instruction 15: halt (jump to self - line 15)
+# Expected: 010 0000000001111 = 0100 0000 0000 1111 = 0x400F
+halt
+
+# Instruction 16: .fill 25 
+# Expected: 0000000000011001 = 0x0019
+.fill 25 
